@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Your Strategy Call — Elevate Leadership Academy</title>
+<meta name="description" content="Schedule your complimentary 45-minute strategy session with Dr. Sarah Mitchell. Limited availability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---- Calendar mock (placeholder for real Calendly embed) ---- */
+  .calendly-mock {
+    background: #fff; border-radius: calc(var(--radius-lg) - 6px);
+    font-family: var(--font-body); overflow: hidden;
+  }
+  .cal-header {
+    background: var(--ink); color: #fff; padding: 24px 28px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .cal-header .avatar {
+    width: 52px; height: 52px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(255,255,255,0.25);
+    flex-shrink: 0;
+  }
+  .cal-header h3 { font-size: 16px; margin-bottom: 2px; }
+  .cal-header span { font-size: 13px; color: rgba(255,255,255,0.6); }
+  .cal-meta { padding: 18px 28px; border-bottom: 1px solid var(--line); display: flex; gap: 20px; flex-wrap: wrap; }
+  .cal-meta-item { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-soft); }
+  .cal-meta-item i { color: var(--accent); }
+  .cal-month { padding: 20px 28px 12px; display: flex; align-items: center; justify-content: space-between; }
+  .cal-month span { font-family: var(--font-head); font-weight: 700; font-size: 16px; }
+  .cal-month-controls { display: flex; gap: 8px; }
+  .cal-month-controls button {
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line);
+    background: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--ink-soft);
+    cursor: pointer; transition: background .2s ease;
+  }
+  .cal-month-controls button:hover { background: var(--mist); }
+  .cal-grid { padding: 0 20px 20px; }
+  .cal-days-head { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 8px; }
+  .cal-days-head span { text-align: center; font-size: 11.5px; font-weight: 600; color: var(--ink-soft); letter-spacing: 0.06em; padding: 8px 0; }
+  .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-day {
+    aspect-ratio: 1; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; cursor: pointer; transition: background .2s ease, color .2s ease;
+    border: 1.5px solid transparent;
+  }
+  .cal-day:hover:not(.disabled):not(.empty) { background: var(--mist); border-color: var(--line); }
+  .cal-day.available { color: var(--ink); font-weight: 500; }
+  .cal-day.selected { background: var(--accent); color: #fff !important; border-color: var(--accent); }
+  .cal-day.today { border-color: var(--gold); color: var(--gold); font-weight: 700; }
+  .cal-day.disabled { color: #CBD5E1; cursor: default; }
+  .cal-day.empty { cursor: default; }
+  .cal-time-slots { padding: 0 20px 24px; }
+  .cal-time-label { font-size: 13px; font-weight: 600; color: var(--ink-soft); margin-bottom: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .time-slot {
+    padding: 10px 8px; border: 1.5px solid var(--line); border-radius: 10px;
+    text-align: center; font-size: 13.5px; font-weight: 500; cursor: pointer;
+    transition: border-color .2s ease, background .2s ease, color .2s ease;
+  }
+  .time-slot:hover { border-color: var(--accent); color: var(--accent); background: rgba(37,99,235,0.05); }
+  .time-slot.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .time-slot.unavailable { color: #CBD5E1; border-color: #F1F5F9; cursor: default; background: #FAFAFA; }
+  .cal-footer { padding: 18px 28px; border-top: 1px solid var(--line); display: flex; justify-content: center; }
+
+  /* ---- Aside ---- */
+  .expect-card { background: var(--mist); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 28px; margin-bottom: 20px; }
+  .expect-card h3 { font-size: 17px; margin-bottom: 16px; }
+  .expect-list li { display: flex; gap: 12px; padding: 10px 0; font-size: 14.5px; color: var(--ink-soft); border-top: 1px solid var(--line); }
+  .expect-list li:first-child { border-top: none; }
+  .expect-list i { color: var(--gold); margin-top: 3px; }
+  .coach-mini { display: flex; align-items: center; gap: 14px; background: var(--ink); color: #fff; border-radius: var(--radius-md); padding: 22px; }
+  .coach-mini img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+  .coach-mini h4 { font-size: 15px; margin-bottom: 2px; }
+  .coach-mini span { font-size: 12.5px; color: rgba(255,255,255,0.6); }
+  .urgency-badge {
+    display: flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, #FEF9E7, #FDF3C0); border: 1px solid #F4D03F;
+    border-radius: var(--radius-sm); padding: 14px 18px; font-size: 13.5px; color: #7D6008;
+    font-weight: 500; margin-bottom: 20px;
+  }
+  .urgency-badge i { color: #F4D03F; }
+  .confirmation-panel {
+    background: linear-gradient(135deg, #EFF6FF, #fff); border: 1px solid #BFDBFE;
+    border-radius: var(--radius-md); padding: 24px; display: none; text-align: center;
+  }
+  .confirmation-panel.visible { display: block; }
+  .confirmation-panel i { font-size: 38px; color: var(--accent); margin-bottom: 12px; }
+  .confirmation-panel h3 { font-size: 18px; margin-bottom: 8px; }
+  .confirmation-panel p { font-size: 14px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+
+<div class="loader"><div class="loader-mark"></div></div>
+<div class="scroll-progress"></div>
+
+<!-- NAV -->
+<nav class="nav is-scrolled" style="background:rgba(15,23,42,0.95)!important;">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="mark">EL</span> Elevate Leadership</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">Step 2 of 2</div>
+    <h1>Schedule Your Strategy Session</h1>
+    <p>A focused 45-minute call with Dr. Mitchell's team — no pitch, no pressure. Just clarity on whether this is the right fit for you.</p>
+  </div>
+</section>
+
+<!-- BOOKING BODY -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="book-grid">
+
+      <!-- CALENDAR -->
+      <div class="reveal">
+        <div class="urgency-badge"><i class="fa-solid fa-fire"></i> Only 4 strategy call slots remaining this week</div>
+
+        <div class="calendar-shell">
+          <div class="calendly-mock" id="cal-widget">
+
+            <!-- Header -->
+            <div class="cal-header">
+              <img class="avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&q=80" alt="Dr. Sarah Mitchell">
+              <div>
+                <h3>Dr. Sarah Mitchell</h3>
+                <span>Executive Strategy Call · 45 min</span>
+              </div>
+            </div>
+
+            <!-- Meta -->
+            <div class="cal-meta">
+              <div class="cal-meta-item"><i class="fa-solid fa-clock"></i> 45 minutes</div>
+              <div class="cal-meta-item"><i class="fa-solid fa-video"></i> Video Call (Zoom)</div>
+              <div class="cal-meta-item"><i class="fa-solid fa-globe"></i> Your timezone</div>
+            </div>
+
+            <!-- Month nav -->
+            <div class="cal-month">
+              <span id="cal-month-label">July 2026</span>
+              <div class="cal-month-controls">
+                <button id="cal-prev" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                <button id="cal-next" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+
+            <!-- Days grid -->
+            <div class="cal-grid">
+              <div class="cal-days-head">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+              </div>
+              <div class="cal-days" id="cal-days"></div>
+            </div>
+
+            <!-- Time slots (shown after date selection) -->
+            <div class="cal-time-slots" id="cal-times" style="display:none;">
+              <p class="cal-time-label">Available Times</p>
+              <div class="time-grid" id="time-grid"></div>
+            </div>
+
+            <div class="cal-footer">
+              <button id="confirm-appointment" class="btn btn-primary" style="width:100%; justify-content:center;" disabled>
+                <i class="fa-solid fa-calendar-check"></i> Confirm Appointment
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Confirmation panel (shown after confirm) -->
+        <div class="confirmation-panel" id="confirmation-panel" style="margin-top:20px;">
+          <i class="fa-solid fa-circle-check"></i>
+          <h3>You're Booked!</h3>
+          <p>A calendar invite is on its way to your inbox. We'll see you on the call — come ready to talk about your business.</p>
+        </div>
+
+        <!-- Calendly real embed note -->
+        <p style="font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:16px;">
+          <i class="fa-solid fa-info-circle"></i> In production, replace this widget with your Calendly embed code.
+        </p>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="reveal">
+        <!-- Coach card -->
+        <div class="coach-mini" style="margin-bottom:20px;">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&q=80" alt="Dr. Sarah Mitchell">
+          <div>
+            <h4>Dr. Sarah Mitchell</h4>
+            <span>Founder, Elevate Leadership Academy</span>
+          </div>
+        </div>
+
+        <!-- What to expect -->
+        <div class="expect-card">
+          <h3><i class="fa-solid fa-binoculars" style="color:var(--gold);margin-right:8px;"></i> What to Expect</h3>
+          <ul class="expect-list">
+            <li><i class="fa-solid fa-comments"></i> A genuine conversation about where your business is now and where you want it to go</li>
+            <li><i class="fa-solid fa-magnifying-glass-chart"></i> A diagnostic look at what's most likely holding you back</li>
+            <li><i class="fa-solid fa-map"></i> A clear picture of how the Accelerator could apply to your situation</li>
+            <li><i class="fa-solid fa-handshake"></i> An honest assessment of fit — no high-pressure close</li>
+          </ul>
+        </div>
+
+        <!-- Prep checklist -->
+        <div class="expect-card">
+          <h3><i class="fa-solid fa-clipboard-list" style="color:var(--accent);margin-right:8px;"></i> Come Prepared</h3>
+          <ul class="expect-list">
+            <li><i class="fa-solid fa-chart-line"></i> Know your current monthly revenue and target</li>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> Be ready to name your single biggest growth constraint</li>
+            <li><i class="fa-solid fa-people-arrows"></i> Think about team size and current delegation level</li>
+            <li><i class="fa-solid fa-lightbulb"></i> Have 1–2 specific questions you want answered</li>
+          </ul>
+        </div>
+
+        <!-- FAQ mini -->
+        <div class="expect-card">
+          <h3><i class="fa-solid fa-circle-question" style="color:var(--ink-soft);margin-right:8px;"></i> Quick Answers</h3>
+          <ul class="expect-list">
+            <li><i class="fa-solid fa-clock"></i><div><strong>Duration:</strong> 45 minutes via Zoom</div></li>
+            <li><i class="fa-solid fa-tag"></i><div><strong>Cost:</strong> Completely free — no obligation</div></li>
+            <li><i class="fa-solid fa-calendar-xmark"></i><div><strong>Cancel/reschedule:</strong> Use the link in your confirmation email, up to 4 hours before</div></li>
+            <li><i class="fa-solid fa-user-check"></i><div><strong>Who joins:</strong> You and a member of Dr. Mitchell's admissions team</div></li>
+          </ul>
+        </div>
+
+        <!-- Social proof -->
+        <div style="background:var(--mist); border:1px solid var(--line); border-radius:var(--radius-md); padding:22px; text-align:center;">
+          <div style="font-family:var(--font-head); font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:16px;">Trusted By Founders At</div>
+          <div style="display:flex; justify-content:center; gap:28px; flex-wrap:wrap; opacity:0.5;">
+            <span style="font-family:var(--font-head); font-weight:700; font-size:15px;">Forbes</span>
+            <span style="font-family:var(--font-head); font-weight:700; font-size:15px;">Inc.</span>
+            <span style="font-family:var(--font-head); font-weight:700; font-size:15px;">Entrepreneur</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="brand" style="color:#fff;"><span class="mark">EL</span> Elevate Leadership Academy</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="application.html">Apply</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Elevate Leadership Academy. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Service</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- Calendar widget JS -->
+<script>
+(function () {
+  var today = new Date();
+  var viewYear = today.getFullYear();
+  var viewMonth = today.getMonth();
+  var selectedDate = null;
+  var selectedTime = null;
+  var confirmed = false;
+
+  var monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var disabledDays = [0, 6]; // Sun + Sat
+  var bookedDates = [3, 8, 14, 21]; // pretend booked
+
+  // Time slots per weekday
+  var timeSlots = ['9:00 AM','9:30 AM','10:00 AM','11:00 AM','1:00 PM','2:00 PM','3:00 PM','3:30 PM','4:00 PM'];
+  var unavailableSlots = ['9:30 AM','11:00 AM','3:30 PM']; // simulate taken
+
+  function renderCalendar() {
+    document.getElementById('cal-month-label').textContent = monthNames[viewMonth] + ' ' + viewYear;
+    var grid = document.getElementById('cal-days');
+    grid.innerHTML = '';
+    var firstDay = new Date(viewYear, viewMonth, 1).getDay();
+    var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+    for (var i = 0; i < firstDay; i++) {
+      var empty = document.createElement('div');
+      empty.className = 'cal-day empty';
+      grid.appendChild(empty);
+    }
+    for (var d = 1; d <= daysInMonth; d++) {
+      var cell = document.createElement('div');
+      var dateObj = new Date(viewYear, viewMonth, d);
+      var isPast = dateObj < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      var isWeekend = disabledDays.includes(dateObj.getDay());
+      var isBooked = bookedDates.includes(d) && viewMonth === today.getMonth();
+      var isToday = d === today.getDate() && viewMonth === today.getMonth() && viewYear === today.getFullYear();
+      var isSelected = selectedDate === d && viewMonth === (selectedDate && selectedDate.month);
+
+      cell.className = 'cal-day';
+      if (isPast || isWeekend || isBooked) {
+        cell.classList.add('disabled');
+      } else {
+        cell.classList.add('available');
+        if (isToday) cell.classList.add('today');
+        ;(function (day) {
+          cell.addEventListener('click', function () {
+            if (confirmed) return;
+            selectedDate = day;
+            selectedTime = null;
+            renderCalendar();
+            showTimeSlots();
+          });
+        })(d);
+      }
+      if (selectedDate === d && !isPast && !isWeekend && !isBooked) cell.classList.add('selected');
+      cell.textContent = d;
+      grid.appendChild(cell);
+    }
+  }
+
+  function showTimeSlots() {
+    var container = document.getElementById('cal-times');
+    var grid = document.getElementById('time-grid');
+    container.style.display = 'block';
+    grid.innerHTML = '';
+    timeSlots.forEach(function (t) {
+      var slot = document.createElement('div');
+      slot.className = 'time-slot';
+      if (unavailableSlots.includes(t)) {
+        slot.classList.add('unavailable');
+        slot.textContent = t;
+      } else {
+        slot.textContent = t;
+        slot.addEventListener('click', function () {
+          if (confirmed) return;
+          selectedTime = t;
+          grid.querySelectorAll('.time-slot:not(.unavailable)').forEach(function (s) { s.classList.remove('selected'); });
+          slot.classList.add('selected');
+          document.getElementById('confirm-appointment').disabled = false;
+        });
+      }
+      grid.appendChild(slot);
+    });
+  }
+
+  document.getElementById('cal-prev').addEventListener('click', function () {
+    viewMonth--;
+    if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+    selectedDate = null; selectedTime = null;
+    document.getElementById('cal-times').style.display = 'none';
+    document.getElementById('confirm-appointment').disabled = true;
+    renderCalendar();
+  });
+  document.getElementById('cal-next').addEventListener('click', function () {
+    viewMonth++;
+    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+    selectedDate = null; selectedTime = null;
+    document.getElementById('cal-times').style.display = 'none';
+    document.getElementById('confirm-appointment').disabled = true;
+    renderCalendar();
+  });
+
+  document.getElementById('confirm-appointment').addEventListener('click', function () {
+    if (!selectedDate || !selectedTime) return;
+    confirmed = true;
+    this.innerHTML = '<i class="fa-solid fa-check"></i> Booked — See You Then';
+    this.disabled = true;
+    document.getElementById('confirmation-panel').classList.add('visible');
+    document.getElementById('confirmation-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  renderCalendar();
+})();
+</script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Received — Elevate Leadership Academy</title>
+<meta name="description" content="Your application to the Executive Growth Accelerator™ has been received. Here's what to expect next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  .ty-hero {
+    background: radial-gradient(130% 130% at 50% -10%, #1B2A4E 0%, var(--ink) 60%);
+    color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 24px 80px; position: relative; overflow: hidden;
+  }
+  .ty-hero::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 60%, rgba(37,99,235,0.12) 0%, transparent 65%);
+  }
+  .ty-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+  .ty-inner h1 { font-size: clamp(34px, 5vw, 52px); margin-bottom: 14px; }
+  .ty-inner .sub { font-size: 18px; color: rgba(255,255,255,0.72); max-width: 520px; margin: 0 auto; }
+  .ty-video {
+    max-width: 640px; margin: 56px auto 0;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: var(--radius-lg); overflow: hidden; backdrop-filter: blur(14px);
+  }
+  .ty-video-inner {
+    aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center;
+    position: relative; background: rgba(0,0,0,0.25);
+  }
+  .ty-video-inner .play-btn {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink); font-size: 22px; box-shadow: 0 20px 40px -14px rgba(212,175,55,0.6);
+    transition: transform .3s ease, box-shadow .3s ease; cursor: pointer;
+  }
+  .ty-video-inner .play-btn:hover { transform: scale(1.08); box-shadow: 0 24px 48px -14px rgba(212,175,55,0.7); }
+  .ty-video-label { padding: 16px 20px; font-size: 14px; color: rgba(255,255,255,0.6); border-top: 1px solid rgba(255,255,255,0.1); }
+  .ty-steps { max-width: 560px; margin: 56px auto 0; }
+  .ty-step {
+    display: flex; gap: 20px; align-items: flex-start; padding: 22px 26px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-md); margin-bottom: 14px; text-align: left;
+    backdrop-filter: blur(10px);
+    animation: slideUp .6s ease both;
+  }
+  .ty-step:nth-child(1) { animation-delay: .2s; }
+  .ty-step:nth-child(2) { animation-delay: .35s; }
+  .ty-step:nth-child(3) { animation-delay: .5s; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .ty-step .check {
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    display: flex; align-items: center; justify-content: center; color: var(--ink); font-size: 14px;
+  }
+  .ty-step h4 { font-size: 15.5px; margin-bottom: 4px; color: #fff; }
+  .ty-step p { font-size: 13.5px; color: rgba(255,255,255,0.6); }
+  .ty-cta { margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .ty-cta .note { font-size: 13px; color: rgba(255,255,255,0.45); }
+  .confetti-ring {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,175,55,0.14) 0%, transparent 70%);
+    animation: pulse 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes pulse { 0%,100% { transform: translate(-50%,-50%) scale(1); opacity:.6; } 50% { transform: translate(-50%,-50%) scale(1.3); opacity:.2; } }
+  .share-row { display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+  .share-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px;
+    border-radius: 100px; font-size: 13.5px; font-weight: 600; font-family: var(--font-head);
+    border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.06); transition: background .2s ease, border-color .2s ease;
+  }
+  .share-btn:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.4); color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="loader"><div class="loader-mark"></div></div>
+
+<!-- Minimal nav -->
+<nav class="nav is-scrolled" style="background:rgba(15,23,42,0.95)!important;">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="mark">EL</span> Elevate Leadership</a>
+  </div>
+</nav>
+
+<!-- THANK YOU HERO -->
+<section class="ty-hero">
+  <div class="ty-inner">
+    <!-- Pulse ring -->
+    <div style="position:relative;display:inline-block;margin-bottom:24px;">
+      <div class="confetti-ring"></div>
+      <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+    </div>
+
+    <div class="eyebrow" style="justify-content:center;">Application Received</div>
+    <h1>You're In the Queue, <span style="color:var(--gold);">Founder.</span></h1>
+    <p class="sub">Dr. Mitchell's team personally reviews every application. You'll hear from us within 24 hours — check your inbox (and spam just in case).</p>
+
+    <!-- Video placeholder -->
+    <div class="ty-video">
+      <div class="ty-video-inner">
+        <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+      </div>
+      <p class="ty-video-label"><i class="fa-solid fa-circle-play" style="color:var(--gold);margin-right:6px;"></i> Watch: A personal message from Dr. Mitchell while you wait (3 min)</p>
+    </div>
+
+    <!-- Next steps -->
+    <div class="ty-steps">
+      <div class="ty-step">
+        <div class="check"><i class="fa-solid fa-play"></i></div>
+        <div>
+          <h4>Watch the Welcome Video</h4>
+          <p>Dr. Mitchell walks you through exactly what to expect and how to prepare for your strategy call.</p>
+        </div>
+      </div>
+      <div class="ty-step">
+        <div class="check"><i class="fa-solid fa-envelope"></i></div>
+        <div>
+          <h4>Check Your Email</h4>
+          <p>A confirmation is heading to your inbox now. If you don't see it within 10 minutes, check your spam folder.</p>
+        </div>
+      </div>
+      <div class="ty-step">
+        <div class="check"><i class="fa-solid fa-calendar-check"></i></div>
+        <div>
+          <h4>Book Your Strategy Call</h4>
+          <p>Don't wait for our review — secure your preferred time slot now. If it turns out we're not a fit, we'll cancel with no pressure.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary CTA -->
+    <div class="ty-cta">
+      <a href="book-call.html" class="btn btn-gold btn-lg">
+        <i class="fa-solid fa-calendar-plus"></i> Book My Strategy Call Now
+      </a>
+      <span class="note"><i class="fa-solid fa-clock" style="margin-right:5px;"></i> Slots fill quickly — only a few spots open each week</span>
+    </div>
+
+    <!-- Social proof footer -->
+    <div style="margin-top:56px; padding-top:40px; border-top:1px solid rgba(255,255,255,0.1);">
+      <p style="font-size:13.5px; color:rgba(255,255,255,0.45); margin-bottom:18px;">Share the journey with other founders</p>
+      <div class="share-row">
+        <a href="#" class="share-btn"><i class="fa-brands fa-linkedin"></i> Share on LinkedIn</a>
+        <a href="#" class="share-btn"><i class="fa-brands fa-x-twitter"></i> Share on X</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Soft reassurance strip -->
+<div style="background:var(--mist); padding:32px 0; text-align:center; border-top:1px solid var(--line);">
+  <div class="container" style="display:flex; justify-content:center; gap:48px; flex-wrap:wrap;">
+    <div style="display:flex; align-items:center; gap:10px; font-size:14px; color:var(--ink-soft);">
+      <i class="fa-solid fa-lock" style="color:var(--accent);"></i> Your data is private &amp; secure
+    </div>
+    <div style="display:flex; align-items:center; gap:10px; font-size:14px; color:var(--ink-soft);">
+      <i class="fa-solid fa-hourglass-half" style="color:var(--accent);"></i> Response within 24 hours
+    </div>
+    <div style="display:flex; align-items:center; gap:10px; font-size:14px; color:var(--ink-soft);">
+      <i class="fa-solid fa-star" style="color:var(--gold);"></i> 1,200+ founders coached
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="brand" style="color:#fff;"><span class="mark">EL</span> Elevate Leadership Academy</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="book-call.html">Book a Call</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Elevate Leadership Academy. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Service</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

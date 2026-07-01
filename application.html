@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply — Executive Growth Accelerator™ | Elevate Leadership Academy</title>
+<meta name="description" content="Apply for the Executive Growth Accelerator™ with Dr. Sarah Mitchell. Limited spots available each quarter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  .app-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; align-items: start; }
+  .app-sidebar { position: sticky; top: 110px; }
+  .sidebar-card {
+    background: var(--mist); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    padding: 32px; margin-bottom: 20px;
+  }
+  .sidebar-card h3 { font-size: 17px; margin-bottom: 16px; }
+  .sidebar-list li { display: flex; gap: 10px; padding: 9px 0; font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--line); }
+  .sidebar-list li:first-child { border-top: none; }
+  .sidebar-list i { color: var(--gold); margin-top: 3px; }
+  .sidebar-quote { background: linear-gradient(135deg, var(--ink), var(--ink-2)); color: #fff; border-radius: var(--radius-lg); padding: 30px; }
+  .sidebar-quote blockquote { font-size: 15.5px; font-style: italic; line-height: 1.65; margin: 0 0 20px; color: rgba(255,255,255,0.85); }
+  .sidebar-quote cite { font-size: 13px; color: rgba(255,255,255,0.55); font-style: normal; display: flex; align-items: center; gap: 10px; }
+  .sidebar-quote img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+  .step-pills { display: flex; align-items: center; gap: 0; margin-bottom: 32px; }
+  .step-pill { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+  .step-pill .num { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 12px; }
+  .step-pill.active .num { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .step-pill.active { color: var(--accent); }
+  .step-divider { flex: 1; height: 1.5px; background: var(--line); max-width: 40px; }
+  .form-section-title { font-family: var(--font-head); font-size: 16px; font-weight: 700; margin: 32px 0 18px; display: flex; align-items: center; gap: 10px; color: var(--ink); }
+  .form-section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  @media (max-width: 900px) { .app-layout { grid-template-columns: 1fr; } .app-sidebar { position: static; } }
+</style>
+</head>
+<body>
+
+<div class="loader"><div class="loader-mark"></div></div>
+<div class="scroll-progress"></div>
+
+<!-- NAV -->
+<nav class="nav is-scrolled">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="mark">EL</span> Elevate Leadership</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#results">Results</a></li>
+      <li><a href="index.html#testimonials">Testimonials</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">Step 1 of 2</div>
+    <h1>Apply for the Executive Growth Accelerator™</h1>
+    <p>Takes 4 minutes. Every application is reviewed personally by Dr. Mitchell's admissions team.</p>
+  </div>
+</section>
+
+<!-- APPLICATION BODY -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="app-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="app-sidebar">
+        <div class="sidebar-card">
+          <h3><i class="fa-solid fa-shield-check" style="color:var(--gold);margin-right:8px;"></i> What Happens Next</h3>
+          <ul class="sidebar-list">
+            <li><i class="fa-solid fa-file-check"></i> Your application is reviewed within 24 hours</li>
+            <li><i class="fa-solid fa-envelope"></i> You'll receive a personalised response by email</li>
+            <li><i class="fa-solid fa-calendar-check"></i> If accepted, you'll be invited to book a 45-min strategy call</li>
+            <li><i class="fa-solid fa-handshake"></i> We only enrol founders we know we can help</li>
+          </ul>
+        </div>
+        <div class="sidebar-card">
+          <h3><i class="fa-solid fa-lock" style="color:var(--accent);margin-right:8px;"></i> Your Privacy Matters</h3>
+          <p style="font-size:14px; color:var(--ink-soft); line-height:1.65;">All information you provide is held in strict confidence and will never be shared with third parties. This application is the first step in a private coaching relationship.</p>
+        </div>
+        <div class="sidebar-quote">
+          <blockquote>"I was hesitant to apply — I didn't know if I was 'big enough.' That strategy call was one of the best conversations I'd had about my business."</blockquote>
+          <cite><img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=80&q=80" alt="Lauren Vasquez">Lauren V., Agency Founder</cite>
+        </div>
+      </aside>
+
+      <!-- FORM -->
+      <div>
+        <!-- Step indicator -->
+        <div class="step-pills">
+          <div class="step-pill active"><span class="num">1</span> Your Application</div>
+          <div class="step-divider"></div>
+          <div class="step-pill"><span class="num">2</span> Strategy Call</div>
+        </div>
+
+        <div class="form-shell">
+          <h2 style="font-size:24px; margin-bottom:6px;">Tell Us About You &amp; Your Business</h2>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:32px;">Be as honest as you can — the more context we have, the better we can assess fit.</p>
+
+          <form id="application-form" novalidate>
+
+            <div class="form-section-title">Personal Details</div>
+            <div class="form-row">
+              <div class="field">
+                <label for="fname">First Name *</label>
+                <input type="text" id="fname" name="fname" placeholder="Sarah" required>
+                <p class="field-error">Please enter your first name.</p>
+              </div>
+              <div class="field">
+                <label for="lname">Last Name *</label>
+                <input type="text" id="lname" name="lname" placeholder="Mitchell" required>
+                <p class="field-error">Please enter your last name.</p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="you@company.com" required>
+                <p class="field-error">Please enter a valid email address.</p>
+              </div>
+              <div class="field">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required>
+                <p class="field-error">Please enter your phone number.</p>
+              </div>
+            </div>
+
+            <div class="form-section-title">Your Business</div>
+            <div class="form-row">
+              <div class="field">
+                <label for="company">Company Name *</label>
+                <input type="text" id="company" name="company" placeholder="Acme Co." required>
+                <p class="field-error">Please enter your company name.</p>
+              </div>
+              <div class="field">
+                <label for="website">Website URL</label>
+                <input type="url" id="website" name="website" placeholder="https://yourcompany.com">
+              </div>
+            </div>
+            <div class="field">
+              <label for="revenue">Current Monthly Revenue *</label>
+              <select id="revenue" name="revenue" required>
+                <option value="" disabled selected>Select a range…</option>
+                <option value="under-10k">Under $10,000/mo</option>
+                <option value="10k-30k">$10,000 – $30,000/mo</option>
+                <option value="30k-80k">$30,000 – $80,000/mo</option>
+                <option value="80k-200k">$80,000 – $200,000/mo</option>
+                <option value="200k-500k">$200,000 – $500,000/mo</option>
+                <option value="500k-plus">$500,000+/mo</option>
+              </select>
+              <p class="field-error">Please select your current revenue range.</p>
+            </div>
+
+            <div class="form-section-title">Your Situation</div>
+            <div class="field">
+              <label for="challenge">What is the single biggest challenge holding your business back right now? *</label>
+              <textarea id="challenge" name="challenge" placeholder="Be specific — what's the real problem?" required></textarea>
+              <p class="field-error">Please describe your biggest challenge.</p>
+            </div>
+            <div class="field">
+              <label for="goal">What would a successful outcome from this program look like for you? *</label>
+              <textarea id="goal" name="goal" placeholder="Where do you want to be 6 months from now?" required></textarea>
+              <p class="field-error">Please describe your goal.</p>
+            </div>
+            <div class="field">
+              <label for="why">Why are you applying now, and why do you believe coaching is the right next step? *</label>
+              <textarea id="why" name="why" placeholder="We read every answer — honesty matters more than polish." required></textarea>
+              <p class="field-error">Please tell us why you're applying.</p>
+            </div>
+
+            <div class="checkbox-row">
+              <input type="checkbox" id="understand" name="understand" required>
+              <label for="understand">I understand this is a premium coaching investment of $5,000, and I am serious about committing if accepted. *</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">
+              Submit My Application <i class="fa-solid fa-paper-plane"></i>
+            </button>
+
+            <div class="trust-line">
+              <i class="fa-solid fa-lock"></i> Secure &amp; Confidential &nbsp;·&nbsp;
+              <i class="fa-solid fa-star" style="color:var(--gold);"></i> Reviewed within 24 hours &nbsp;·&nbsp;
+              <i class="fa-solid fa-shield-halved"></i> No spam, ever
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="brand" style="color:#fff;"><span class="mark">EL</span> Elevate Leadership Academy</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Elevate Leadership Academy. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Service</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="script.js"></script>
+</body>
+</html>
